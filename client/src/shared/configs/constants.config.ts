@@ -1,3 +1,4 @@
+// const ORIGIN = 'localhost:3000';
 const ORIGIN = import.meta.env.VITE_SERVER_URL || window.location.origin;
 
 export const CONSTANTS_CONFIG = {
