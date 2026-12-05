@@ -1,0 +1,251 @@
+@media (max-width: 900px) {
+	* {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+	#toolbar {
+		height: auto;
+		min-height: 60px;
+		flex-wrap: wrap;
+		padding: 8px 12px;
+		gap: 8px;
+	}
+	#toolbarLeft {
+		margin-right: 0;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.buttonMode {
+		width: 50px;
+		min-width: 50px;
+		min-height: 50px;
+		padding: 6px;
+	}
+	.header {
+		margin: 10px;
+		background: none;
+	}
+	#canvasBox {
+		inset: 60px 0 0 0;
+		padding: 12px;
+	}
+	#canvas {
+		position: relative;
+		width: min(512px, 90vw);
+		height: min(512px, 90vw);
+	}
+	#panelPresets {
+		width: 220px;
+	}
+	.switchButtonActive {
+		right: 220px;
+	}
+	#presetsBoxContent {
+		margin-top: 70px;
+	}
+	#menuAddingPreset {
+        position: fixed;
+        margin-left: 200px;
+        height: 40px;
+		bottom: 16px;
+		width: 200px;
+		max-width: calc(100vw - 32px);
+		padding: 8px;
+		gap: 6px;
+		grid-template-columns: 1fr 36px;
+        z-index: 500;
+	}
+	#menuAddingPreset input {
+		height: 36px;
+		font-size: 14px;
+		padding: 0 8px;
+		box-sizing: border-box;
+	}
+	#menuAddingPreset button {
+		width: 36px;
+		height: 36px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+}
+
+@media (max-width: 600px) {
+	#toolbar {
+		padding: 6px 8px;
+		gap: 6px;
+	}
+	#toolbarLeft {
+		gap: 4px;
+	}
+	.buttonMode {
+		width: 44px;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 4px;
+		scale: 1;
+	}
+	.buttonMode .svgBox {
+		width: 16px;
+		height: 16px;
+	}
+	.buttonModeText {
+		font-size: 7px;
+	}
+	#canvasBox {
+		inset: 56px 0 0 0;
+		padding: 8px;
+	}
+	#canvas {
+		width: min(512px, 92vw);
+		height: min(512px, 92vw);
+	}
+	#panelPresets {
+		width: 100vw;
+		right: -100vw;
+	}
+	#panelPresets.barOpen {
+		right: 0;
+	}
+	.switchButton,
+	.switchButtonActive {
+		position: fixed;
+		top: auto;
+		bottom: 16px;
+		right: 16px;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		box-shadow: var(--shadow);
+	}
+	.switchButtonActive {
+		right: 16px;
+	}
+	.presetPreview {
+		width: 96px;
+		height: 96px;
+	}
+	#colorMenu {
+		width: 108px;
+		height: 100px;
+	}
+	.colorPreset {
+		height: 15px;
+		width: 15px;
+		margin: 0;
+		gap: 0;
+	}
+	.recentColorsMenuOpen,
+	.recentColorsMenu {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+	}
+	#menuAddingPreset {
+		position: fixed;
+		left: 12px;
+		bottom: 12px;
+		width: 180px;
+		max-width: calc(100vw - 24px);
+		padding: 6px;
+		gap: 4px;
+		grid-template-columns: 1fr 32px;
+		transform: translateY(8px);
+	}
+	#menuAddingPreset.open {
+		transform: translateY(0);
+	}
+	#menuAddingPreset input {
+		height: 32px;
+		font-size: 13px;
+		padding: 0 6px;
+		box-sizing: border-box;
+	}
+	#menuAddingPreset button {
+		width: 32px;
+		height: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	#mainLoaderBody h2 {
+		font-size: 16px;
+		padding: 0 16px;
+		text-align: center;
+	}
+}
+
+@media (max-width: 380px) {
+	.buttonMode {
+		width: 38px;
+		min-width: 38px;
+		min-height: 38px;
+	}
+	.buttonModeText {
+		display: none;
+	}
+	.buttonMode .svgBox {
+		width: 18px;
+		height: 18px;
+	}
+	#canvasBox {
+		inset: 50px 0 0 0;
+	}
+	#menuAddingPreset {
+		left: 8px;
+		bottom: 8px;
+		width: 160px;
+		max-width: calc(100vw - 16px);
+		padding: 6px;
+		gap: 4px;
+		grid-template-columns: 1fr 30px;
+	}
+	#menuAddingPreset input {
+		height: 30px;
+		font-size: 12px;
+	}
+	#menuAddingPreset button {
+		width: 30px;
+		height: 30px;
+	}
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+	#toolbar {
+		min-height: 48px;
+		padding: 4px 8px;
+	}
+	.buttonMode {
+		min-width: 40px;
+		min-height: 40px;
+		padding: 2px;
+	}
+	.buttonModeText {
+		display: none;
+	}
+	#canvasBox {
+		inset: 48px 0 0 0;
+		padding: 4px;
+	}
+	#canvas {
+		width: min(400px, 70vh);
+		height: min(400px, 70vh);
+	}
+	#menuAddingPreset {
+		left: 8px;
+		bottom: 8px;
+		width: 170px;
+		max-width: calc(100vw - 16px);
+		padding: 6px;
+		grid-template-columns: 1fr 30px;
+	}
+	#menuAddingPreset input {
+		height: 30px;
+		font-size: 12px;
+	}
+	#menuAddingPreset button {
+		width: 30px;
+		height: 30px;
+	}
+}
