@@ -14,3 +14,14 @@ export type MatrixType = number[]
 export type ThemeType =
     | 'light'
     | 'dark'
+
+export type SettingsContextType =
+    | 'canvas'
+    | 'tools'
+    | 'firmware'
+    | 'keys'
+    | 'animations'
+    | 'presets'
+    | 'theme'
+    | 'docs'
+    | 'about'

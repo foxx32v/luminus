@@ -6,3 +6,7 @@ export { ColorPreset } from './colorPreset';
 export { Loader } from './loader';
 export { RecentColors } from './recentColors';
 export { ButtonTheme } from './buttonTheme';
+export { ButtonPanelSettings } from './buttonPanelSettings';
+export { PanelSettingsContent } from './panelSettingsContent';
+export { ButtonSettings } from './buttonSettings';
+export { SettingsOverlay } from './settingsOverlay';

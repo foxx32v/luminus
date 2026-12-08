@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { modesType } from './type.dto';
+import type { modesType, SettingsContextType } from './type.dto';
 
 export interface ButtonModeProps {
     title?: string;
@@ -12,6 +12,7 @@ export interface ButtonSvgProps extends Omit<ButtonModeProps, 'mode'> {
     additionalClick?: (e?: any) => void
     mode?: never;
     customClassName?: string;
+    customId?: string;
 }
 
 export interface PresetProps {
@@ -22,4 +23,10 @@ export interface PresetProps {
 
 export interface ColorProps {
     color: number;
+}
+
+export interface ButtonSettingsProps {
+    icon?: ReactNode;
+    title?: string;
+    context: SettingsContextType;
 }

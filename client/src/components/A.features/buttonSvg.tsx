@@ -1,8 +1,9 @@
 import { type ButtonSvgProps } from "../../shared"
 
-export const ButtonSvg = ({customClassName,title,icon,additionalClick=()=>{}}: ButtonSvgProps) => {
+export const ButtonSvg = ({customClassName,title,icon,customId,additionalClick=()=>{}}: ButtonSvgProps) => {
     return (
         <button
+        id={customId || ''}
         onClick={additionalClick}
         className={`${customClassName} buttonMode`}
         >

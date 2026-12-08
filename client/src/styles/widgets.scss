@@ -279,3 +279,122 @@
     text-align: center;
     color: var(--text-muted);
 }
+
+#panelSettings {
+    position: absolute;
+    left: -260px;
+    bottom: 0px;
+    height: 100vh;
+    background: var(--bg-card);
+    outline: 1px solid var(--accent);
+    transition: left 0.2s ease;
+    z-index: 100;
+    overflow: scroll;
+    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10px;
+    &.open {
+        left: 0px;
+    }
+}
+
+#buttonPanelSettings {
+    position: fixed;
+    z-index: 400;
+    left: 0px;
+    bottom: 0px;
+    &.open {
+        left: 260px;
+    }
+}
+
+#settingsOverlay {
+    min-height: 100vh;
+    z-index: 100;
+    opacity: 1;
+    left: 100px;
+    top: 0px;
+    transition: opacity 2s ease,width 0.2s ease,backdrop-filter 0.2s ease;
+    overflow: scroll;
+    scrollbar-width: none;
+    backdrop-filter: blur(0);
+    background-image:
+    repeating-linear-gradient(0deg,  var(--border-color) 0 1px, transparent 1px 50px),
+    repeating-linear-gradient(90deg, var(--border-color) 0 1px, transparent 1px 50px);
+    &.open {
+        width: 100%;
+        left: 0px;
+        opacity: 0.99;
+        backdrop-filter: blur(200px);
+        filter: brightness(0.9)
+    }
+}
+
+#panelSettingBox {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    z-index: 100;
+    height: 100vh;
+    width: 0px;
+    &.open {
+        width: 100%;
+    }
+}
+
+.buttonSettings {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    background: var(--bg-panel);
+    padding: 16px;
+    margin-left: 0px;
+    .textSettings {
+        margin-left: 20px;
+        height: max;
+        margin-top: 5px;
+        max-width: 100%;
+    }
+    cursor: pointer;
+    &:hover {
+        background: var(--bg-hover);
+        margin-left: 10px;
+    }
+    &.active {
+        background: var(--bg-hover);
+        margin-left: 10px;
+        &:hover {
+            margin-left: 20px;
+        }
+    }
+}
+
+#panelSettingsContent {
+    margin-top: 20px;
+}
+
+#panelSettingsGrab {
+    background: var(--bg-card);
+    width: 100%;
+    height: 100vh;
+    cursor: pointer;
+    &:hover {
+        background-color: var(--accent);
+    }
+}
+
+.settingsContent {
+    padding: 10px;
+    margin: 30px;
+}
+
+#settingsMainContent {
+    width: 100vh;
+    height: 100vh;
+    top: 0px;
+    opacity: 0;
+    &.open {
+        position: absolute;
+        opacity: 1;
+    }
+}

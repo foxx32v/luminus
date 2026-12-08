@@ -36,6 +36,8 @@ export * from './store/colorMenu.store';
 export * from './store/socket.store';
 export * from './store/presetsBar.store';
 export * from './store/theme.store';
+export * from './store/panelSettings.store';
+export * from './store/settings.store';
 
 // Utils //
 export * from './utils/matrix';

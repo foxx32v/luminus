@@ -1,5 +1,5 @@
 import type { SocketHookStatusType } from "./socket.dto";
-import type { modesType, MatrixType, ThemeType } from "./type.dto";
+import type { modesType, MatrixType, ThemeType, SettingsContextType } from "./type.dto";
 export interface ModeState {
     currentMode: modesType;
     setMode: (mode: modesType) => void;
@@ -52,4 +52,19 @@ export interface PresetsBarStore {
 export interface ThemeStore {
     currentTheme: ThemeType;
     setTheme: (theme: ThemeType) => void;
+}
+
+export interface PanelSettingsStore {
+    isOpen: boolean;
+    setOpen: (isOpen: boolean) => void;
+    toggle: () => void;
+    currentWidth: number;
+    setWidth: (width:number) => void;
+    currentX: number;
+    setX: (x: number) => void;
+}
+
+export interface SettingsStore {
+    currentContext: SettingsContextType;
+    setContext: (context: SettingsContextType) => void;
 }
