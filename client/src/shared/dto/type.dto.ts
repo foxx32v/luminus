@@ -25,3 +25,4 @@ export type SettingsContextType =
     | 'theme'
     | 'docs'
     | 'about'
+    | 'api'

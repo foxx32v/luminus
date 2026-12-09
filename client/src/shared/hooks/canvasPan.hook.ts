@@ -1,18 +1,19 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CONSTANTS_CONFIG } from '../configs/constants.config';
-
-const SIZE = CONSTANTS_CONFIG.SIZE_CANVAS
-const step = CONSTANTS_CONFIG.STEP_SIZE
+import { useSettings } from '../store/settings.store';
 
 export function useCanvasPan() {
-    const [size, setSize] = useState<number>(SIZE);
-    const [offset, setOffset] = useState({ x: 0, y: 0 });
+    const {STEP_SIZE,SIZE_CANVAS,setSIZE_CANVAS,PAN_X,PAN_Y} = useSettings()
+    const [offset, setOffset] = useState({ x: PAN_X, y: PAN_Y });
     const dragRef = useRef<{ x: number; y: number } | null>(null);
-
     const handleWheel = (e: React.WheelEvent) => {
-        const next = size + (e.deltaY < 0 ? step : -step);
-        setSize(Math.min(2048, Math.max(128, next)));
+        const next = SIZE_CANVAS + (e.deltaY < 0 ? STEP_SIZE : -STEP_SIZE);
+        setSIZE_CANVAS(Math.min(2048, Math.max(128, next)));
     }
+
+    useEffect(()=>{
+        setOffset({x:PAN_X,y:-PAN_Y})
+    },[PAN_X,PAN_Y])
 
     const handlePanStart = (e: React.MouseEvent) => {
         dragRef.current = { x: e.clientX - offset.x, y: e.clientY - offset.y };
@@ -33,5 +34,5 @@ export function useCanvasPan() {
         window.addEventListener('mouseup', onUp);
     }
 
-    return { size, offset, handleWheel, handlePanStart };
+    return { offset, handleWheel, handlePanStart };
 }

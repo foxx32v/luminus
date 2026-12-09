@@ -1,4 +1,4 @@
-import { BookOpen, Cpu, Info, Keyboard, Layers, Palette, PenTool, Play, Wrench } from "lucide-react";
+import { BookOpen, Code, Cpu, Info, Keyboard, Layers, Palette, PenTool, Play, Wrench } from "lucide-react";
 import { ButtonSettings } from "./";
 import { usePanelSettings } from "../../shared";
 import { useEffect, useRef } from "react";
@@ -9,7 +9,9 @@ export const PanelSettingsContent = () => {
     const startX = e.clientX;
     const startWidth = currentWidth;
     const onMove = (ev: MouseEvent) => {
-        setWidth(startWidth + (ev.clientX - startX));
+        let nextPos = startWidth + ev.clientX - startX
+        nextPos = Math.max(200, Math.min(500, nextPos))
+        setWidth(nextPos);
     }
     const onUp = () => {
         window.removeEventListener('mousemove', onMove);
@@ -27,6 +29,7 @@ export const PanelSettingsContent = () => {
             <ButtonSettings title="Полотно" icon={<PenTool />} context={'canvas'}/>
             <ButtonSettings title="Инструменты" icon={<Wrench />} context={'tools'} />
             <ButtonSettings title="Пресеты" icon={<Layers />} context={'presets'}/>
+            <ButtonSettings title="API" icon={<Code/>} context={'api'}/>
             <ButtonSettings title="Анимации" icon={<Play />} context={'animations'}/>
             <ButtonSettings title="Тема" icon={<Palette />} context={'theme'}/>
             <ButtonSettings title="Горячие клавиши" icon={<Keyboard />} context={'keys'}/>

@@ -9,7 +9,7 @@ export function useCanvas() {
     const matrixSocket = useMatrixSocket()
     const { currentMode } = useMode();
     const pan = useCanvasPan();
-    const draw = useCanvasDraw(pan.size);
+    const draw = useCanvasDraw();
     const actions = useCanvasActions();
 
     const getCursor = (): string => {

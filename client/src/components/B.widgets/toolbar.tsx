@@ -1,4 +1,4 @@
-import { Brush, Move, PaintBucket, Trash2, Pipette, Eraser, Sun, Moon, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Paintbrush, Move, PaintBucket, Trash2, Pipette, Eraser, Sun, Moon, ArrowLeft, ArrowRight } from 'lucide-react';
 import { ButtonMode, ButtonSvg, ButtonColor, RecentColors, ButtonTheme } from '../A.features';
 import { CONSTANTS_CONFIG, useCanvas, useMatrix } from '../../shared';
 
@@ -10,7 +10,7 @@ export const Toolbar = () => {
     return (
         <div id="toolbar">
             <ButtonMode icon={<Move size={ICON_SIZE} />} mode="drag" title="Переместить" />
-            <ButtonMode icon={<Brush size={ICON_SIZE} />} mode="draw" title="Кисть" />
+            <ButtonMode icon={<Paintbrush size={ICON_SIZE} />} mode="draw" title="Кисть" />
             <ButtonMode icon={<Pipette size={ICON_SIZE} />} mode="eyedropper" title="Пипетка" />
             <ButtonMode icon={<Eraser size={ICON_SIZE} />} mode="eraser" title="Ластик" />
             <ButtonMode icon={<Sun size={ICON_SIZE} />} mode="toLighten" title="Осветлить" />

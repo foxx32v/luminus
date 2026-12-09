@@ -10,3 +10,5 @@ export { ButtonPanelSettings } from './buttonPanelSettings';
 export { PanelSettingsContent } from './panelSettingsContent';
 export { ButtonSettings } from './buttonSettings';
 export { SettingsOverlay } from './settingsOverlay';
+export { SettingsContent } from './settingsContent';
+export { Slider } from './slider';

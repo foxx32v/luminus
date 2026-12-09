@@ -1,17 +1,18 @@
-import { useCanvas } from '../../shared';
+import { useCanvas, useSettings } from '../../shared';
 
 export const Canvas = () => {
-    const { size, offset, canvasRef, handleDropOver, handleDrop, getCursor, handleWheel, handleMouseDown, handleMouseMove, handleMouseUp} = useCanvas();
+    const { SIZE_CANVAS } = useSettings()
+    const { offset, canvasRef, handleDropOver, handleDrop, getCursor, handleWheel, handleMouseDown, handleMouseMove, handleMouseUp} = useCanvas();
     return (
         <div id="canvasBox">
             <canvas
                 ref={canvasRef}
                 id="canvas"
-                width={size}
-                height={size}
+                width={SIZE_CANVAS}
+                height={SIZE_CANVAS}
                 style={{
-                    width: size,
-                    height: size,
+                    width: SIZE_CANVAS,
+                    height: SIZE_CANVAS,
                     transform: `translate(${offset.x}px, ${offset.y}px)`,
                     cursor: getCursor(),
                 }}

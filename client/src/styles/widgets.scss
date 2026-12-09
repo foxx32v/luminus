@@ -314,19 +314,20 @@
     opacity: 1;
     left: 100px;
     top: 0px;
-    transition: opacity 2s ease,width 0.2s ease,backdrop-filter 0.2s ease;
+    transition: opacity 2s ease,width 0.2s ease,backdrop-filter 0.2s ease,filter 0.8s ease;
     overflow: scroll;
     scrollbar-width: none;
     backdrop-filter: blur(0);
+    filter: brightness(1);
     background-image:
     repeating-linear-gradient(0deg,  var(--border-color) 0 1px, transparent 1px 50px),
     repeating-linear-gradient(90deg, var(--border-color) 0 1px, transparent 1px 50px);
     &.open {
         width: 100%;
         left: 0px;
-        opacity: 0.99;
+        opacity: 0.9;
         backdrop-filter: blur(200px);
-        filter: brightness(0.9)
+        filter: brightness(0.6)
     }
 }
 
@@ -386,6 +387,7 @@
 .settingsContent {
     padding: 10px;
     margin: 30px;
+    color: white;
 }
 
 #settingsMainContent {
@@ -396,5 +398,39 @@
     &.open {
         position: absolute;
         opacity: 1;
+    }
+}
+
+.sliderBox {
+    cursor: pointer;
+    display: block;
+    position: relative;
+    padding: 2px;
+    margin: 20px 0px;
+    .sliderBar {
+    position: relative;
+    outline: 1px solid rgb(202, 202, 202);
+    width: 100%;
+    }
+    .sliderCircle {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 10px;
+    width: 10px;
+    background: rgb(53, 53, 53);
+    outline: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-hover);
+    box-shadow: 0 0 0px 0px var(--bg-card);
+    &:hover {
+        background: var(--accent);
+        box-shadow: 0 0 15px 1px var(--accent);
+    }
+    }
+    .sliderText {
+        margin: 20px 0px;
+        color: rgb(234, 234, 234);
     }
 }

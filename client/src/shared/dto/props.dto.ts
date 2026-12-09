@@ -30,3 +30,12 @@ export interface ButtonSettingsProps {
     title?: string;
     context: SettingsContextType;
 }
+
+export interface SliderProps {
+    value?: number;
+    width?: number;
+    start?: number;
+    end?: number;
+    title: string;
+    setFunc: (value: number) => void;
+}

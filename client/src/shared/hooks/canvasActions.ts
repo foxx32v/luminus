@@ -1,8 +1,7 @@
-import { colorPack, CONSTANTS_CONFIG, useColor, useMatrix } from '../';
-
-const GRID = CONSTANTS_CONFIG.GRID
+import { colorPack, CONSTANTS_CONFIG, useColor, useMatrix, useSettings } from '../';
 
 export function useCanvasActions() {
+    const {GRID} = useSettings()
     const { currentColor } = useColor()
     const { pushMatrix } = useMatrix()
     const clear = () => pushMatrix(Array(GRID*GRID).fill(0xffffff))
