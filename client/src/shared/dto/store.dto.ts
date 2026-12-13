@@ -88,7 +88,7 @@ export interface SettingsToolsStore {
 }
 
 export interface SettingsKeysStore {
-    KEYS: Record<KeysType, string>
+    KEYS: Record<KeysType, string|null>
     setKEYS: (key: KeysType, value: string) => void
 }
 

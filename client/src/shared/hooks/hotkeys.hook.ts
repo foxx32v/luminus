@@ -28,8 +28,8 @@ export function useHotkeys() {
             if (e.code == KEYS.COLOR_MENU_OPEN && !isOpen) {setOpen(true);return}
             if (e.code == KEYS.PRESETS_BAR_CLOSE && isOpenSideBar) {setOpenSideBar(false);return};
             if (e.code == KEYS.PRESETS_BAR_OPEN && !isOpenSideBar) {setOpenSideBar(true);return}
-            if (e.code == KEYS.RESENT_COLOR_MENU_CLOSE && isOpenRecentMenu) {setOpenRecentMenu(false);return}
-            if (e.code == KEYS.RESENT_COLOR_MENU_OPEN && !isOpenRecentMenu) {setOpenRecentMenu(true);return;}
+            if (e.code == KEYS.RECENT_COLOR_MENU_CLOSE && isOpenRecentMenu) {setOpenRecentMenu(false);return}
+            if (e.code == KEYS.RECENT_COLOR_MENU_OPEN && !isOpenRecentMenu) {setOpenRecentMenu(true);return;}
         }
         window.addEventListener('keydown', handleKeyDown)
         return (() => window.removeEventListener('keydown', handleKeyDown))
