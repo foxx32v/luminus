@@ -87,7 +87,6 @@ const seedInit = async () => {
         });
     }
     await prisma.$disconnect();
-    console.log(`Seeded ${presetsList.length} presets`);
 };
 
 seedInit();

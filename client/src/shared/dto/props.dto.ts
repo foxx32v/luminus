@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import type { modesType, SettingsContextType } from './type.dto';
 
 export interface ButtonModeProps {
@@ -38,4 +38,20 @@ export interface SliderProps {
     end?: number;
     title: string;
     setFunc: (value: number) => void;
+}
+
+export interface ShowerElementsProps {
+    title?: string
+    element: JSX.Element
+    elementKey: string
+    showFunc: (key?:any,value?:any) => void
+    isShow?: boolean
+}
+
+export interface KeyEditorProps {
+    title: string,
+    keyValue: string,
+    ctrl?: boolean,
+    variable: string,
+    keyFunc: (key:any,value:string) => void,
 }

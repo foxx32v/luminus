@@ -7,7 +7,7 @@ export interface MatrixUpdateDto {
     matrix: number[];
 }
 
-@WebSocketGateway({ cors: { origin: 'http://localhost:5173' } })
+@WebSocketGateway({cors: { origin: '*' }})
 export class MatrixGateway {
     constructor(private matrixService: MatrixService,
     private animate: MatrixAnimate) {}
@@ -17,11 +17,12 @@ export class MatrixGateway {
     try {
         const matrix = await this.matrixService.get();
         client.emit('matrix:update', { matrix: matrix ?? Array(256).fill(0xffffff) });
-    } catch (e) {client.emit('matrix:error', { message: 'init failed' })}}
+    } catch (e) {
+        client.emit('matrix:error', { message: 'init failed' })}}
     @SubscribeMessage('matrix:update')
     async handleMatrixUpdate(@MessageBody() data: MatrixUpdateDto) {
         this.server.emit('matrix:update', data);
-        this.matrixService.save(data.matrix)
+        await this.matrixService.save(data.matrix)
     }
 
     @SubscribeMessage('matrix:get')

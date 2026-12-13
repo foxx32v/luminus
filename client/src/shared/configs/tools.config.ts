@@ -1,0 +1,15 @@
+export const TOOLS_CONFIG = {
+    drag: true,
+    draw: true,
+    clear: true,
+    filling: true,
+    eyedropper: true,
+    eraser: false,
+    toDarken: true,
+    toLighten: true,
+    undo: true,
+    redo: true,
+    theme: true,
+    colorMenu: true,
+    recentColor: true,
+}

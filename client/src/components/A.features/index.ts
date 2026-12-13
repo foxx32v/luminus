@@ -12,3 +12,8 @@ export { ButtonSettings } from './buttonSettings';
 export { SettingsOverlay } from './settingsOverlay';
 export { SettingsContent } from './settingsContent';
 export { Slider } from './slider';
+export { ShowerElements } from './showerElements';
+export { SettingsContentCanvas } from './settingsContentCanvas';
+export { SettingsContentTools } from './settingsContentTools';
+export { SettingsContentKeys } from './settingsContentKeys';
+export { KeyEditor } from './keyEditor';

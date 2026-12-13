@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { colorHex, updateColors, useColor, useMatrix, useSettings } from '../';
-import { CONSTANTS_CONFIG } from '../configs/constants.config';
+import { colorHex, updateColors, useColor, useMatrix, useSettingsCanvas } from '../';
 
 export function useCanvasDraw() {
-    const {GRID,SIZE_CANVAS} = useSettings()
+    const {GRID,SIZE_CANVAS} = useSettingsCanvas()
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const { matrix, pushMatrix } = useMatrix();
     const { currentColor, setColor } = useColor();

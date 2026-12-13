@@ -11,7 +11,7 @@ export class MatrixService {
     async get(): Promise<number[]|null> {
         const data = await this.redis.get('matrix')
         if (!data) return null
-        const res = data.split(' ,').map(Number)
+        const res = data.split(',').map(s => Number(s.trim()))
         if(res.some(Number.isNaN)) return null
         return res
     }

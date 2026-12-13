@@ -1,7 +1,6 @@
-import { colorHex, useColor, useColorMenu, useMode, type ColorProps } from '../../shared';
+import { colorHex, useColor, useMode, type ColorProps } from '../../shared';
 
 export const ColorPreset = ({color}:ColorProps) => {
-    const { setOpen } = useColorMenu()
     const { setMode } = useMode()
     const { currentColor, setColor } = useColor()
     const handleClick = () => {

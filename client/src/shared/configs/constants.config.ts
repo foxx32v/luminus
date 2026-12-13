@@ -5,8 +5,7 @@ export const CONSTANTS_CONFIG = {
     GRID: 16,
     SIZE_CANVAS: 512,
     STEP_SIZE: 64,
-    PAN_X: 0,
-    PAN_Y: 0,
+    OFFSET: {x: 0,y: 0},
 
     SOCKET_TIMEOUT: 0,
     SERVER_URL: ORIGIN,

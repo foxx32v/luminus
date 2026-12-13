@@ -21,5 +21,9 @@ export const KEYS_CONFIG = {
     GO_TO: {
         UNDO: 'KeyZ',
         REDO: 'KeyY',
+    },
+    RECENT_COLOR_MENU: {
+        OPEN: null,
+        CLOSE: 'Escape',
     }
 } as const;

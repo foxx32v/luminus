@@ -1,7 +1,6 @@
-import { BookOpen, Code, Cpu, Info, Keyboard, Layers, Palette, PenTool, Play, Wrench } from "lucide-react";
+import { BookOpen, Cpu, Info, Keyboard, PenTool, Play, Wrench } from "lucide-react";
 import { ButtonSettings } from "./";
 import { usePanelSettings } from "../../shared";
-import { useEffect, useRef } from "react";
 
 export const PanelSettingsContent = () => {
     const {isOpen, currentWidth,currentX,setWidth} = usePanelSettings();
@@ -28,10 +27,7 @@ export const PanelSettingsContent = () => {
         <div id="panelSettingsContent">
             <ButtonSettings title="Полотно" icon={<PenTool />} context={'canvas'}/>
             <ButtonSettings title="Инструменты" icon={<Wrench />} context={'tools'} />
-            <ButtonSettings title="Пресеты" icon={<Layers />} context={'presets'}/>
-            <ButtonSettings title="API" icon={<Code/>} context={'api'}/>
             <ButtonSettings title="Анимации" icon={<Play />} context={'animations'}/>
-            <ButtonSettings title="Тема" icon={<Palette />} context={'theme'}/>
             <ButtonSettings title="Горячие клавиши" icon={<Keyboard />} context={'keys'}/>
             <ButtonSettings title="Прошивка" icon={<Cpu />} context={'firmware'}/>
             <ButtonSettings title="Документация" icon={<BookOpen />} context={'docs'}/>
