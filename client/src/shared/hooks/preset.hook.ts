@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { colorHex, CONSTANTS_CONFIG, useCanvasPresets, useMatrix, useMatrixSocket, type PresetProps } from '..';
-
-const STEP_ANIMATION = CONSTANTS_CONFIG.STEP_ANIMATION
+import { colorHex, useCanvasPresets, useMatrix, useMatrixSocket, useSettingsAdditionally, type PresetProps } from '..';
 
 export function usePreset({ id, content }: PresetProps) {
+    const { STEP_ANIMATION } = useSettingsAdditionally()
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const { remove } = useCanvasPresets();
     const { matrix } = useMatrix();
@@ -27,7 +26,7 @@ export function usePreset({ id, content }: PresetProps) {
         setOpenMenu(!isOpenMenu)
     };
 
-    const handleLeave = (e: React.MouseEvent) => {
+    const handleLeave = () => {
         setOpenMenu(false);
     };
 

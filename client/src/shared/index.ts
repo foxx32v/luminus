@@ -45,6 +45,7 @@ export * from './store/settingsCanvas.store';
 export * from './store/settingsTools.store';
 export * from './store/settingsKeys.store';
 export * from './store/recentColors.store';
+export * from './store/settingsAdditionally.store';
 
 // Utils //
 export * from './utils/matrix';

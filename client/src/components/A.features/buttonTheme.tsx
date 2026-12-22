@@ -1,10 +1,9 @@
 import { MoonStar, SunDim } from "lucide-react"
-import { CONSTANTS_CONFIG, useTheme, useThemeStore } from "../../shared"
+import { useSettingsAdditionally, useTheme, useThemeStore } from "../../shared"
 import { ButtonSvg } from "./buttonSvg";
 
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE;
-
 export const ButtonTheme = () => {
+    const { ICON_SIZE } = useSettingsAdditionally()
     const { currentTheme } = useThemeStore()
     const { toggleTheme } = useTheme()
     const handleClick = () => {

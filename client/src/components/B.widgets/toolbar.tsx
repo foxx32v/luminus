@@ -1,10 +1,9 @@
 import { Paintbrush, Move, PaintBucket, Trash2, Pipette, Eraser, Sun, Moon, ArrowLeft, ArrowRight } from 'lucide-react';
 import { ButtonMode, ButtonSvg, ButtonColor, RecentColors, ButtonTheme } from '../A.features';
-import { CONSTANTS_CONFIG, useCanvas, useMatrix, useSettingsTools } from '../../shared';
-
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE
+import { useCanvas, useMatrix, useSettingsAdditionally, useSettingsTools } from '../../shared';
 
 export const Toolbar = () => {
+    const {ICON_SIZE} = useSettingsAdditionally()
     const { goTo } = useMatrix()
     const { tools } = useSettingsTools()
     const { clear, fill } = useCanvas()

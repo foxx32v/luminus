@@ -1,9 +1,9 @@
-import { colorHex, useButtonColor } from '../../shared';
+import { colorHex, useButtonColor, useSettingsAdditionally } from '../../shared';
 import { ColorPreset } from '.';
 
 export const ButtonColor = () => {
     const { colors, currentColor, isOpen, pos, handleButtonClick, handleDragStart } = useButtonColor();
-
+    const { ICON_SIZE } = useSettingsAdditionally()
     return (
         <div>
             <div
@@ -17,7 +17,7 @@ export const ButtonColor = () => {
             <button className="buttonMode" onClick={handleButtonClick}>
                 <div
                     className="svgBox"
-                    style={{ background: colorHex(currentColor) }}
+                    style={{ background: colorHex(currentColor), width:`${ICON_SIZE}px`,height:`${ICON_SIZE}px` }}
                 />
                 <p className="buttonModeText">Цвет</p>
             </button>

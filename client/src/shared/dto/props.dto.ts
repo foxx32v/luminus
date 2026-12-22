@@ -50,8 +50,8 @@ export interface ShowerElementsProps {
 
 export interface KeyEditorProps {
     title: string,
-    keyValue: string,
+    keyValue: string|null,
     ctrl?: boolean,
     variable: string,
-    keyFunc: (key:any,value:string) => void,
+    keyFunc: (key:any,value:any) => void,
 }

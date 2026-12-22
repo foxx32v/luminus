@@ -1,11 +1,11 @@
-import { CONSTANTS_CONFIG, usePreset, type PresetProps } from '../../shared';
+import { usePreset, useSettingsAdditionally, type PresetProps } from '../../shared';
 import { ButtonSvg } from './buttonSvg';
 import { Loader, Trash2 } from 'lucide-react';
 
 const PREVIEW = 64;
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE
 
 export const Preset = (props: PresetProps) => {
+    const {ICON_SIZE} = useSettingsAdditionally()
     const { canvasRef, removePreset, loadPreset, isOpenMenu, posMenu,   handleClick, handleLeave } = usePreset(props);
 
     return (

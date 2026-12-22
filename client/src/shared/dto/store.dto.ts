@@ -96,3 +96,14 @@ export interface RecentColorStore {
     isOpenRecentMenu: boolean,
     setOpenRecentMenu: (isOpen: boolean) => void
 }
+
+export interface SettingsAdditionallyStore {
+    SOCKET_TIMEOUT: number,
+    ICON_SIZE: number,
+    STEP_ANIMATION: number,
+    STEP_SHADER: number,
+    setSOCKET_TIMEOUT: (socketTimeOut:number) => void,
+    setICON_SIZE: (iconSize:number) => void,
+    setSTEP_ANIMATION: (stepAnimation:number) => void,
+    setSTEP_SHADER: (stepShader:number) => void,
+}

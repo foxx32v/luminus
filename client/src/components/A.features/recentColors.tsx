@@ -1,10 +1,9 @@
-import { CONSTANTS_CONFIG, useResentColors, useRecentColorsStore } from "../../shared"
+import { useResentColors, useRecentColorsStore, useSettingsAdditionally } from "../../shared"
 import { ButtonSvg, ColorPreset } from "."
 import { FolderClosed, FolderOpen } from "lucide-react"
 
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE
-
 export const RecentColors = () => {
+    const {ICON_SIZE} = useSettingsAdditionally()
     const { isOpenRecentMenu } = useRecentColorsStore()
     const {handleClick, colors } = useResentColors()
     return (

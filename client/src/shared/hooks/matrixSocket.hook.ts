@@ -1,22 +1,21 @@
 import { useEffect } from "react";
-import { CONSTANTS_CONFIG, useMatrix, useSocket, type MatrixType } from "../";
-
-const SOCKET_TIMEOUT = CONSTANTS_CONFIG.SOCKET_TIMEOUT
+import { useMatrix, useSettingsAdditionally, useSocket, type MatrixType } from "../";
 
 export function useMatrixSocket() {
+    const { SOCKET_TIMEOUT } = useSettingsAdditionally()
     const { matrix, isRemote, setRemote, setMatrix } = useMatrix();
     const { isConnection, off, emit, on } = useSocket();
 
     useEffect(() => {
-    if (!isConnection || isRemote) {
+        if (!isConnection || isRemote) {
         isRemote&&setRemote(false)
         return
-    }
+        }
         const timeOut = setTimeout(() => {
         emit('matrix:update', { matrix })
         }, SOCKET_TIMEOUT)
         return () => clearTimeout(timeOut);
-    }, [matrix, isConnection])
+    }, [matrix,isConnection])
 
     useEffect(() => {
         on('matrix:update', (data:{matrix:MatrixType})=>{
@@ -25,7 +24,7 @@ export function useMatrixSocket() {
             setMatrix(data.matrix)
         })
         return (() => off('matrix:update'))
-    },[matrix, isConnection, isRemote])
+    },[isConnection, isRemote])
 
     const animate = (from: MatrixType, to: MatrixType, step:number) => {
         emit('preset:animate', { from, to, step });

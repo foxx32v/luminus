@@ -1,11 +1,10 @@
 import { BookLock, BookOpen, Check, Plus } from 'lucide-react';
 import { Preset, Loader, ButtonSvg } from '../A.features';
-import { CONSTANTS_CONFIG, usePanelPresets, usePresetsBar } from '../../shared';
-
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE
+import { usePanelPresets, usePresetsBar, useSettingsAdditionally } from '../../shared';
 
 export const PanelPresets = () => {
     const { isOpenSideBar, setOpenSideBar } = usePresetsBar();
+    const {ICON_SIZE} = useSettingsAdditionally()
     const { error, isLoading, titleRef, menuLeave, savePreset, isOpenMenuAdding, posMenu, data, openAddingMenu } = usePanelPresets()
 
     return (

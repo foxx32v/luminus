@@ -3,6 +3,7 @@ import { usePanelSettings, useSettings,  type SettingsContextType } from "../../
 import { SettingsContentCanvas } from "./settingsContentCanvas";
 import { SettingsContentTools } from "./settingsContentTools";
 import { SettingsContentKeys } from "./settingsContentKeys";
+import { SettingsContentAdditionally } from "./settingsContentAdditionally";
 
 const SettingsContentAnimations = () => (
     <div className="settingsContent"><h2 className="settingsText">Анимации</h2></div>
@@ -17,15 +18,15 @@ const SettingsContentAbout = () => (
     <div className="settingsContent"><h2 className="settingsText">О приложении</h2></div>
 )
 
-
 const CONTENT: Record<SettingsContextType, ReactNode> = {
     canvas:     <SettingsContentCanvas />,
     tools:      <SettingsContentTools />,
-    animations: <SettingsContentAnimations />,
     keys:       <SettingsContentKeys />,
-    firmware:   <SettingsContentFirmware />,
-    docs:       <SettingsContentDocs />,
-    about:      <SettingsContentAbout />,
+    additionally: <SettingsContentAdditionally />,
+    // animations: <SettingsContentAnimations />,
+    // firmware:   <SettingsContentFirmware />,
+    // docs:       <SettingsContentDocs />,
+    // about:      <SettingsContentAbout />,
 };
 
 export const SettingsContent = () => {

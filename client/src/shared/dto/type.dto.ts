@@ -19,11 +19,12 @@ export type ThemeType =
 export type SettingsContextType =
     | 'canvas'
     | 'tools'
-    | 'firmware'
     | 'keys'
-    | 'animations'
-    | 'docs'
-    | 'about'
+    | 'additionally'
+    // | 'firmware'
+    // | 'animations'
+    // | 'docs'
+    // | 'about'
 
 export type Tools =
     | 'drag'

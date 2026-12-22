@@ -5,8 +5,7 @@ export const SettingsContentKeys = () => {
     const { KEYS, setKEYS } = useSettingsKeys();
     return (
         <div className="settingsContent">
-            <h1 className="settingsText">Горячие клавиши</h1>
-            <h2 className="settingsDescription">Инструменты</h2>
+        <h2 className="settingsDescription">Инструменты</h2>
             <div className="autoGrid">
             <KeyEditor variable="MODES_DRAG" keyFunc={setKEYS} title="Режим захвата" keyValue={KEYS.MODES_DRAG} />
             <KeyEditor variable="MODES_DRAW" keyFunc={setKEYS} title="Режим рисования" keyValue={KEYS.MODES_DRAW} />
@@ -24,8 +23,8 @@ export const SettingsContentKeys = () => {
             </div>
             <h2 className="settingsDescription">Недавние цвета</h2>
             <div className="autoGrid">
-            <KeyEditor variable="RESENT_COLOR_MENU_OPEN" keyFunc={setKEYS} title="Открыть панель недавних цветов" keyValue={KEYS.RESENT_COLOR_MENU_OPEN} />
-            <KeyEditor variable="RESENT_COLOR_MENU_CLOSE" keyFunc={setKEYS} title="Закрыть недавних цветов" keyValue={KEYS.RESENT_COLOR_MENU_CLOSE} />
+            <KeyEditor variable="RECENT_COLOR_MENU_OPEN" keyFunc={setKEYS} title="Открыть панель недавних цветов" keyValue={KEYS.RECENT_COLOR_MENU_OPEN} />
+            <KeyEditor variable="RECENT_COLOR_MENU_CLOSE" keyFunc={setKEYS} title="Закрыть недавних цветов" keyValue={KEYS.RECENT_COLOR_MENU_CLOSE} />
             </div>
             <h2 className="settingsDescription">Пресеты</h2>
             <div className="autoGrid">

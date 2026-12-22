@@ -1,12 +1,10 @@
 import { useCanvasPan } from './canvasPan.hook';
 import { useCanvasDraw } from './canvasDraw.hook';
 import { useCanvasActions } from './canvasActions';
-import { useMode, useMatrixSocket } from '../';
-import { CONSTANTS_CONFIG } from '../configs/constants.config';
-
-const STEP_SHADER = CONSTANTS_CONFIG.STEP_SHADER
+import { useMode, useMatrixSocket, useSettingsAdditionally } from '../';
 
 export function useCanvas() {
+    const { STEP_SHADER } = useSettingsAdditionally()
     const matrixSocket = useMatrixSocket()
     const { currentMode } = useMode();
     const pan = useCanvasPan();

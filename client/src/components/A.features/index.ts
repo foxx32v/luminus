@@ -17,3 +17,4 @@ export { SettingsContentCanvas } from './settingsContentCanvas';
 export { SettingsContentTools } from './settingsContentTools';
 export { SettingsContentKeys } from './settingsContentKeys';
 export { KeyEditor } from './keyEditor';
+export { SettingsContentAdditionally } from './settingsContentAdditionally'; 

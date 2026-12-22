@@ -7,7 +7,9 @@ export const ButtonSettings = ({context,icon,title}:ButtonSettingsProps) => {
         <div className={`buttonSettings ${currentContext==context&&'active'}`}
         onClick={()=>setContext(context)}
         >
+            <div className="buttonSettingsIcon">
             {icon||<FileQuestion/>}
+            </div>
             <p
             className="textSettings">
                 {title||'Опция'}</p>

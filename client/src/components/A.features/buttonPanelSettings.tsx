@@ -1,9 +1,8 @@
 import { Settings } from "lucide-react";
-import { CONSTANTS_CONFIG, usePanelSettings } from "../../shared";
-import { ButtonSvg } from "./buttonSvg";
+import { usePanelSettings, useSettingsAdditionally } from "../../shared";
 
-const size = CONSTANTS_CONFIG.ICON_SIZE;
 export const ButtonPanelSettings = () => {
+    const {ICON_SIZE} = useSettingsAdditionally()
     const {isOpen,toggle,setX,currentWidth,currentX} = usePanelSettings()
     const handleClick = () => {
         toggle()
@@ -16,7 +15,7 @@ export const ButtonPanelSettings = () => {
         onClick={handleClick}
         style={{left:`${currentX + currentWidth}px`}}
         >
-        {<Settings size={size}/>}
+        {<Settings size={ICON_SIZE}/>}
         </button>
     )
 }

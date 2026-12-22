@@ -1,13 +1,13 @@
-import { CONSTANTS_CONFIG, useSettingsTools } from "../../shared";
+import { useSettingsAdditionally, useSettingsTools } from "../../shared";
 import { ButtonColor, ButtonMode, ButtonSvg, ButtonTheme, RecentColors, ShowerElements } from "./";
 import { ArrowLeft, ArrowRight, Eraser, Moon, Move, Paintbrush, PaintBucket, Pipette, Sun, Trash2 } from "lucide-react";
 
-const ICON_SIZE = CONSTANTS_CONFIG.ICON_SIZE
 export const SettingsContentTools = () => {
+    const {ICON_SIZE} = useSettingsAdditionally()
     const { tools, setShow } = useSettingsTools()
     return (
         <div className="settingsContent">
-            <h1 className="settingsText">Инструменты</h1>
+            <h2 className="settingsDescription">Инструменты</h2>
             <ShowerElements elementKey="drag" isShow={tools.drag} showFunc={setShow} title="Кнопка захвата" element={<ButtonMode icon={<Move size={ICON_SIZE} />} mode="drag" title="Переместить" />} />
             <ShowerElements elementKey="draw" isShow={tools.draw} showFunc={setShow} title="Кисть" element={<ButtonMode icon={<Paintbrush size={ICON_SIZE} />} mode="draw" title="Кисть" />} />
             <ShowerElements elementKey="eyedropper" isShow={tools.eyedropper} showFunc={setShow} title="Пипетка" element={<ButtonMode icon={<Pipette size={ICON_SIZE} />} mode="eyedropper" title="Пипетка" />} />

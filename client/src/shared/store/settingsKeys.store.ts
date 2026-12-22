@@ -2,9 +2,10 @@ import { create } from "zustand";
 import { KEYS_CONFIG } from "../configs/keys.config";
 import type { SettingsKeysStore } from "../dto/store.dto";
 
-const Save = (key: string, value: string) => localStorage.setItem(key, value);
-const Get = (key: string): string | null => {
+const Save = (key: string, value: string|null) => localStorage.setItem(key, value || ' ');
+const Get = (key: string): string|null => {
     const res = localStorage.getItem(key)
+    if (res == ' ') return ' ';
     if (!res || res == null) return null
     return res
 }
@@ -30,6 +31,10 @@ export const useSettingsKeys = create<SettingsKeysStore>((set, get) => ({
         RECENT_COLOR_MENU_OPEN: Get('RECENT_COLOR_MENU_OPEN') || CONFIG.RECENT_COLOR_MENU.OPEN,
     },
     setKEYS: (key, value) => {
+        if (value == null) {
+            Save(key, null);
+            set((k) => ({ KEYS: { ...k.KEYS, [key]: null }}));
+        }
         let validValue: string;
         if (/^[a-z]$/i.test(value)) validValue = `Key${value.toUpperCase()}`;
         else if (/^\d$/.test(value)) validValue = `Digit${value}`;
