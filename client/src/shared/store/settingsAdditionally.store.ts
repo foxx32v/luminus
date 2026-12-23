@@ -11,6 +11,7 @@ export const useSettingsAdditionally = create<SettingsAdditionallyStore>((set)=>
     ICON_SIZE: Get('ICON_SIZE') || CONSTANTS.ICON_SIZE,
     STEP_ANIMATION: Get('STEP_ANIMATION') || CONSTANTS.STEP_ANIMATION,
     STEP_SHADER: Get('STEP_SHADER') || CONSTANTS.STEP_SHADER,
+    EXPERIMENTAL_POINT_MODE: Get('EXPERIMENTAL_POINT_MODE') || CONSTANTS.EXPERIMENTAL_POINT_MODE,
     setSOCKET_TIMEOUT: (socketTimeOut) => {
         set({SOCKET_TIMEOUT:socketTimeOut})
         Save('SOCKET_TIMEOUT',socketTimeOut)
@@ -21,10 +22,15 @@ export const useSettingsAdditionally = create<SettingsAdditionallyStore>((set)=>
     },
     setSTEP_ANIMATION: (stepAnimation) => {
         set({STEP_ANIMATION:stepAnimation})
-        Save('ICON_SIZE',stepAnimation)
+        Save('STEP_ANIMATION',stepAnimation)
     },
     setSTEP_SHADER: (stepShader) => {
         set({STEP_SHADER:stepShader})
         Save('STEP_SHADER',stepShader)
+    },
+    setEXPERIMENTAL_POINT_MODE: (pointMode) => {
+        let alias = Number(Boolean(pointMode))
+        set({EXPERIMENTAL_POINT_MODE: alias})
+        Save('EXPERIMENTAL_POINT_MODE', alias)
     },
 }))

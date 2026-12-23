@@ -435,6 +435,7 @@
     border-radius: var(--radius-sm);
     background: var(--bg-hover);
     box-shadow: 0 0 0px 0px var(--bg-card);
+    outline: 2px solid var(--border-color);
     &:hover {
         background: var(--accent);
         box-shadow: 0 0 15px 1px var(--accent);

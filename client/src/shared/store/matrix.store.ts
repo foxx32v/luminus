@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { CONSTANTS_CONFIG, type MatrixStore } from "../";
+import { colorPack, CONSTANTS_CONFIG, type MatrixStore } from "../";
 const SIZE = CONSTANTS_CONFIG.SIZE_CANVAS
 
 const LocalStorageSave = (key: string, value: any) => {
@@ -14,10 +14,10 @@ const LocalStorageGet = (key: string) => {
 
 const initMatrix = LocalStorageGet('matrix')
 
-export const useMatrix = create<MatrixStore>((set,get) => (
-    {
+export const useMatrix = create<MatrixStore>((set,get) => ({
     matrix: initMatrix,
     isRemote: false,
+    changedPoint: null,
     setRemote: (isRemote) => set({isRemote:isRemote}),
     setMatrix: (newMatrix) => {
         set({ matrix: newMatrix });
@@ -36,4 +36,13 @@ export const useMatrix = create<MatrixStore>((set,get) => (
         LocalStorageSave('matrix', history[newIndex]);
     },
     history: [LocalStorageGet('matrix')],
+    setPoint: (point) => {
+        set({changedPoint:point})
+        if (point == null) return
+        let newMatrix = get().matrix
+        const {red,green,blue} = point.color
+        const color = colorPack(red,green,blue)
+        newMatrix[point.index] = color
+        get().pushMatrix(newMatrix)
+    }
 }))

@@ -1,5 +1,5 @@
 import type { SocketHookStatusType } from "./socket.dto";
-import type { modesType, MatrixType, ThemeType, SettingsContextType, PanOffsetType, Tools, KeysType } from "./type.dto";
+import type { modesType, MatrixType, ThemeType, SettingsContextType, PanOffsetType, Tools, KeysType, PointType } from "./type.dto";
 export interface ModeState {
     currentMode: modesType;
     setMode: (mode: modesType) => void;
@@ -14,11 +14,13 @@ export interface MatrixStore {
     matrix: MatrixType
     setMatrix: (newMatrix: number[]) => void
     index: number;
+    changedPoint: PointType|null;
     goTo: (step:number) => void
     history: MatrixType[]
     pushMatrix: (newMatrix: MatrixType) => void
     isRemote: boolean
     setRemote: (isRemote: boolean) => void;
+    setPoint: (point:PointType|null) => void;
 }
 
 export interface ColorMenuStore {
@@ -102,8 +104,10 @@ export interface SettingsAdditionallyStore {
     ICON_SIZE: number,
     STEP_ANIMATION: number,
     STEP_SHADER: number,
+    EXPERIMENTAL_POINT_MODE: number,
     setSOCKET_TIMEOUT: (socketTimeOut:number) => void,
     setICON_SIZE: (iconSize:number) => void,
     setSTEP_ANIMATION: (stepAnimation:number) => void,
     setSTEP_SHADER: (stepShader:number) => void,
+    setEXPERIMENTAL_POINT_MODE: (pointMode:number|boolean) => void,
 }

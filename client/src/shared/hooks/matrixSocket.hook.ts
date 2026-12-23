@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { useMatrix, useSettingsAdditionally, useSocket, type MatrixType } from "../";
+import { useMatrix, useSettingsAdditionally, useSocket, type MatrixType, type PointType } from "../";
 
 export function useMatrixSocket() {
-    const { SOCKET_TIMEOUT } = useSettingsAdditionally()
-    const { matrix, isRemote, setRemote, setMatrix } = useMatrix();
+    const { SOCKET_TIMEOUT, EXPERIMENTAL_POINT_MODE } = useSettingsAdditionally()
+    const { matrix, isRemote, changedPoint, setPoint, setRemote, setMatrix } = useMatrix();
     const { isConnection, off, emit, on } = useSocket();
 
     useEffect(() => {
@@ -12,23 +12,31 @@ export function useMatrixSocket() {
         return
         }
         const timeOut = setTimeout(() => {
-        emit('matrix:update', { matrix })
+            EXPERIMENTAL_POINT_MODE == 0 ?
+            emit('matrix:update', { matrix }) :
+            emit('point:set', { changedPoint })
         }, SOCKET_TIMEOUT)
         return () => clearTimeout(timeOut);
-    }, [matrix,isConnection])
+    }, [matrix, isConnection, changedPoint])
 
     useEffect(() => {
+        if (EXPERIMENTAL_POINT_MODE == 0) {
         on('matrix:update', (data:{matrix:MatrixType})=>{
             if (JSON.stringify(matrix) == JSON.stringify(data.matrix)) return
             setRemote(true)
             setMatrix(data.matrix)
-        })
+        })}
+        else {
+        on('point:set', (data:{point:PointType})=>{
+            if (data == null ) return
+            setRemote(true)
+            setPoint(data.point)
+        })}
         return (() => off('matrix:update'))
-    },[isConnection, isRemote])
+    },[isConnection, isRemote, EXPERIMENTAL_POINT_MODE])
 
     const animate = (from: MatrixType, to: MatrixType, step:number) => {
         emit('preset:animate', { from, to, step });
     };
-
     return {animate}
 }

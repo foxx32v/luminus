@@ -11,7 +11,9 @@ export const CONSTANTS_CONFIG = {
     SERVER_URL: ORIGIN,
     SERVER_URL_TRPC: `${ORIGIN}/trpc`,
     SERVER_URL_PICTURES: `${ORIGIN}/pictures`,
+
     ICON_SIZE: 16,
     STEP_ANIMATION: 25,
     STEP_SHADER: 10,
+    EXPERIMENTAL_POINT_MODE: 0,
 } as const;

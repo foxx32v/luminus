@@ -1,5 +1,13 @@
 export type MatrixType = number[]
 export type PanOffsetType = {x:number,y:number}
+export interface PointType {
+    index: number;
+    color: {
+        red: number,
+        green: number,
+        blue: number,
+    }
+}
 
 export type modesType =
     | 'drag'

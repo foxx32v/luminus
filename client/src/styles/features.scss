@@ -161,3 +161,32 @@
     transition: opacity 0.2s ease;
     visibility: visible;
 }
+
+.checkBoxSettings {
+    display: grid;
+    margin: 40px 15px;
+    grid-template-columns: 30px 2fr;
+    grid-template-rows: 35px 2fr;
+    cursor: pointer;
+    .checkBoxSettingsButton {
+        background: var(--bg-card);
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        &:hover {
+            background: var(--bg-hover);
+        }
+    }
+    .checkBoxSettingsButtonActive {
+        background-color: var(--accent);
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 15px 1px var(--accent);
+    }
+    .checkBoxSettingsDescription {
+        grid-column: 2/3;
+        color: var(--accent);
+        text-decoration: underline;
+    }
+}
