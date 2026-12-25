@@ -37,8 +37,8 @@ export const useMatrix = create<MatrixStore>((set,get) => ({
     },
     history: [LocalStorageGet('matrix')],
     setPoint: (point) => {
-        set({changedPoint:point})
         if (point == null) return
+        set({changedPoint:point})
         let newMatrix = get().matrix
         const {red,green,blue} = point.color
         const color = colorPack(red,green,blue)

@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { colorHex, updateColors, useColor, useMatrix, useSettingsCanvas } from '../';
+import { colorHex, colorShift, updateColors, useColor, useMatrix, useSettingsAdditionally, useSettingsCanvas } from '../';
 
 export function useCanvasDraw() {
     const {GRID,SIZE_CANVAS} = useSettingsCanvas()
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const { matrix, pushMatrix } = useMatrix();
+    const { matrix, pushMatrix, setPoint, changedPoint } = useMatrix();
     const { currentColor, setColor } = useColor();
     const isDrawing = useRef(false);
+    const { EXPERIMENTAL_POINT_MODE } = useSettingsAdditionally()
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -21,7 +22,7 @@ export function useCanvasDraw() {
             ctx.fillStyle = colorHex(c);
             ctx.fillRect(col * cell, row * cell, cell, cell);
         });
-    }, [matrix, SIZE_CANVAS]);
+    }, [matrix, SIZE_CANVAS, changedPoint]);
 
     const start = (e?: React.MouseEvent) => {
         const canvas = canvasRef.current;
@@ -39,9 +40,16 @@ export function useCanvasDraw() {
         const pos = start(e);
         if (!pos) return;
         if (matrix[pos.i] === color) return;
-        const next = [...matrix];
-        next[pos.i] = color;
-        pushMatrix(next)
+        if (EXPERIMENTAL_POINT_MODE == 0) {
+            const next = [...matrix];
+            next[pos.i] = color;
+            pushMatrix(next)
+        }
+        else {
+            const index = pos.i
+            const {r,g,b} = colorShift(color)
+            setPoint({index, color:{red:r,green:g,blue:b}})
+        }
     };
 
     const eyedropperAt = (e: React.MouseEvent) => {

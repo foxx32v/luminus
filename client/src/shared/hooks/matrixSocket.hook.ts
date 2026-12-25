@@ -12,9 +12,8 @@ export function useMatrixSocket() {
         return
         }
         const timeOut = setTimeout(() => {
-            EXPERIMENTAL_POINT_MODE == 0 ?
-            emit('matrix:update', { matrix }) :
-            emit('point:set', { changedPoint })
+            if ( EXPERIMENTAL_POINT_MODE == 0) { emit('matrix:update', { matrix })
+        } else { emit('point:update',  changedPoint)}
         }, SOCKET_TIMEOUT)
         return () => clearTimeout(timeOut);
     }, [matrix, isConnection, changedPoint])
@@ -27,12 +26,13 @@ export function useMatrixSocket() {
             setMatrix(data.matrix)
         })}
         else {
-        on('point:set', (data:{point:PointType})=>{
-            if (data == null ) return
+            /* Experimental feature */
+        on('point:update', (data:PointType)=>{
+            if (!data || data == null) return
             setRemote(true)
-            setPoint(data.point)
+            setPoint(data)
         })}
-        return (() => off('matrix:update'))
+        return (() => {off('matrix:update');off('point:update')})
     },[isConnection, isRemote, EXPERIMENTAL_POINT_MODE])
 
     const animate = (from: MatrixType, to: MatrixType, step:number) => {
